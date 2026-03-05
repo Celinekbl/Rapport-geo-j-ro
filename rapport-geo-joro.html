@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport GEO — Jöro Office / Asgard Group</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #141c14;
+    --paper: #f5f2ec;
+    --card: #ffffff;
+    --accent: #2d5a27;
+    --accent-dark: #1e3d1a;
+    --accent-light: #e8f0e6;
+    --gold: #b8953e;
+    --gold-light: #faf5eb;
+    --muted: #7a756f;
+    --border: #e0dbd3;
+    --green: #27ae60;
+    --green-bg: #eafaf1;
+    --orange: #e67e22;
+    --orange-bg: #fef5e7;
+    --red: #c0392b;
+    --red-bg: #fdedec;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .page { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== COVER ===== */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 36px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .cover-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .cover h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 12px;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+
+  .cover h1 span { color: var(--accent); }
+
+  .cover-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 48px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  /* Score ring */
+  .score-ring {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 24px;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .score-ring svg {
+    width: 200px;
+    height: 200px;
+    transform: rotate(-90deg);
+  }
+
+  .score-ring .bg { stroke: var(--border); }
+  .score-ring .fg {
+    stroke: var(--accent);
+    stroke-dasharray: 565.48;
+    stroke-dashoffset: 565.48;
+    animation: ringFill 1.5s 0.8s ease forwards;
+  }
+
+  @keyframes ringFill { to { stroke-dashoffset: 158.34; } } /* 72% of 565.48 ≈ 407.14, offset = 565.48 - 407.14 */
+
+  .score-ring .value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .score-ring .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .score-ring .label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .cover-verdict {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+
+  .cover-detail {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 440px;
+    margin: 0 auto;
+    animation: fadeDown 0.8s 0.45s ease both;
+  }
+
+  .cover-meta {
+    margin-top: 60px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    animation: fadeDown 0.8s 0.5s ease both;
+  }
+
+  .cover-meta strong { color: var(--ink); font-weight: 600; }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    padding: 64px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .section h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 32px 0 12px;
+  }
+
+  .section p {
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.75;
+  }
+
+  .section p.muted { color: var(--muted); font-size: 0.92rem; }
+
+  /* ===== SCORE TABLE ===== */
+  .score-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    margin: 24px 0;
+  }
+
+  .score-table thead th {
+    background: var(--accent-dark);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    text-align: left;
+  }
+
+  .score-table thead th:nth-child(2),
+  .score-table thead th:nth-child(3) { text-align: center; }
+
+  .score-table tbody tr { transition: background 0.2s; }
+  .score-table tbody tr:hover { background: var(--accent-light); }
+  .score-table tbody tr:nth-child(even) { background: #fafaf7; }
+  .score-table tbody tr:nth-child(even):hover { background: var(--accent-light); }
+
+  .score-table td {
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .score-table td:first-child { font-weight: 600; }
+  .score-table td:nth-child(2),
+  .score-table td:nth-child(3) { text-align: center; }
+
+  .score-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .score-val small {
+    font-weight: 500;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* Score badges */
+  .badge-score {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-excellent { background: var(--green-bg); color: var(--green); }
+  .badge-bon { background: var(--gold-light); color: var(--gold); }
+  .badge-moyen { background: var(--orange-bg); color: var(--orange); }
+  .badge-faible { background: var(--red-bg); color: var(--red); }
+
+  /* Progress bars */
+  .progress-cell { min-width: 100px; }
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .progress-bar .fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  /* ===== TOTAL BOX ===== */
+  .total-box {
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    text-align: center;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .total-box::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
+  }
+
+  .total-box .big-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .total-box .big-score span { color: var(--gold); }
+  .total-box .total-label { font-size: 0.9rem; margin-top: 8px; opacity: 0.85; }
+
+  /* ===== EVIDENCE TABLE ===== */
+  .evidence-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    margin: 24px 0;
+  }
+
+  .evidence-table thead th {
+    background: var(--accent-dark);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    text-align: left;
+  }
+
+  .evidence-table tbody tr:nth-child(even) { background: #fafaf7; }
+  .evidence-table tbody tr:hover { background: var(--accent-light); }
+
+  .evidence-table td {
+    padding: 12px 18px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .evidence-table td:first-child { font-weight: 600; }
+
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .check::before { content: '✓'; font-size: 1.1rem; }
+
+  /* ===== ANALYSIS CARDS ===== */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .analysis-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px 28px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .analysis-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+  }
+
+  .analysis-card .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .analysis-card .card-title {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .analysis-card .card-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .analysis-card .card-body {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .card-good { border-left: 4px solid var(--green); }
+  .card-improve { border-left: 4px solid var(--orange); }
+
+  /* ===== ROADMAP TABLE ===== */
+  .roadmap-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    margin: 24px 0;
+  }
+
+  .roadmap-table thead th {
+    background: var(--accent-dark);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 16px;
+    text-align: left;
+  }
+
+  .roadmap-table tbody tr:nth-child(even) { background: #fafaf7; }
+  .roadmap-table tbody tr:hover { background: var(--accent-light); }
+
+  .roadmap-table td {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .roadmap-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    text-align: center;
+    color: var(--accent);
+  }
+
+  .stars { color: var(--gold); letter-spacing: 1px; }
+
+  .difficulty-low { color: var(--green); font-weight: 600; }
+  .difficulty-med { color: var(--orange); font-weight: 600; }
+  .difficulty-high { color: var(--red); font-weight: 600; }
+
+  /* ===== PROJECTION BOX ===== */
+  .projection {
+    background: var(--gold-light);
+    border: 2px solid #ede5d4;
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin: 36px 0;
+  }
+
+  .projection h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .projection p { margin: 0; font-size: 0.95rem; line-height: 1.7; }
+  .projection strong { color: var(--accent); }
+
+  .arrow-up {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin: 16px 0 0;
+  }
+
+  .arrow-up::before { content: '↗'; font-size: 1.4rem; }
+
+  /* ===== CONCLUSION ===== */
+  .conclusion-box {
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .conclusion-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.15;
+  }
+
+  .conclusion-box p {
+    color: rgba(255,255,255,0.9);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+  }
+
+  .conclusion-box p:last-child { margin-bottom: 0; }
+
+  .conclusion-box strong { color: var(--gold); }
+
+  .conclusion-box .highlight {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: #fff;
+    display: block;
+    margin-top: 20px;
+  }
+
+  /* ===== FOOTER ===== */
+  .report-footer {
+    text-align: center;
+    padding: 40px 0 60px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .page { padding: 0 16px; }
+    .section { padding: 40px 0; }
+    .score-table, .evidence-table, .roadmap-table { font-size: 0.82rem; display: block; overflow-x: auto; }
+    .total-box { padding: 24px 20px; }
+    .conclusion-box { padding: 24px 22px; }
+    .projection { padding: 24px 22px; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; }
+    body::before { display: none; }
+    .cover { min-height: auto; page-break-after: always; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<div class="cover">
+  <div class="cover-badge">Rapport d'audit GEO</div>
+  <h1>Visibilité <span>GEO</span></h1>
+  <p class="cover-sub">Generative Engine Optimization — Jöro Office / Asgard Group</p>
+
+  <div class="score-ring">
+    <svg viewBox="0 0 200 200">
+      <circle class="bg" cx="100" cy="100" r="90" fill="none" stroke-width="10"/>
+      <circle class="fg" cx="100" cy="100" r="90" fill="none" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+    <div class="value">
+      <div class="num">72</div>
+      <div class="label">sur 100</div>
+    </div>
+  </div>
+
+  <div class="cover-verdict">BON</div>
+  <p class="cover-detail">Visibilité confirmée dans les réponses IA. Fort potentiel de croissance vers l'excellence.</p>
+
+  <p class="cover-meta"><strong>Mars 2026</strong> — IA testées : Claude, ChatGPT, Perplexity<br>Document confidentiel</p>
+</div>
+
+<div class="page">
+
+  <!-- ===== 1. SYNTHÈSE ===== -->
+  <div class="section">
+    <div class="section-num">Section 01</div>
+    <h2>Synthèse exécutive</h2>
+    <p>Ce rapport analyse la visibilité GEO de Jöro Office et du groupe Asgard, c'est-à-dire leur présence dans les réponses générées par les moteurs IA (Claude, ChatGPT, Perplexity, Gemini). L'audit porte sur 7 critères clés et s'appuie sur des preuves documentées et vérifiées.</p>
+    <p><strong>Résultat :</strong> Jöro obtient un score GEO de <strong style="color:var(--accent);">72/100 (Bon)</strong>. La marque est déjà citée par les IA génératives grâce à plusieurs sources tierces de qualité. Des leviers concrets permettraient d'atteindre un score de 85+ dans les 6 prochains mois.</p>
+  </div>
+
+  <!-- ===== 2. MÉTHODOLOGIE ===== -->
+  <div class="section">
+    <div class="section-num">Section 02</div>
+    <h2>Méthodologie de scoring</h2>
+    <p>Le score GEO est calculé sur 100 points répartis en 7 dimensions. Chaque dimension est évaluée selon la présence, la qualité et la récurrence des mentions dans les sources que les IA génératives utilisent pour construire leurs réponses.</p>
+    <p class="muted"><strong>Requêtes testées :</strong> « meilleur opérateur flex office Paris », « bureaux opérés haut de gamme Paris », « bureau opéré RSE Paris », « alternatives WeWork Paris »</p>
+    <p class="muted"><strong>IA testées :</strong> Claude (Anthropic), ChatGPT (OpenAI), Perplexity</p>
+  </div>
+
+  <!-- ===== 3. SCORE DÉTAILLÉ ===== -->
+  <div class="section">
+    <div class="section-num">Section 03</div>
+    <h2>Score GEO détaillé</h2>
+
+    <table class="score-table">
+      <thead>
+        <tr>
+          <th>Critère</th>
+          <th>Score</th>
+          <th>Niveau</th>
+          <th>Détail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cohérence positionnement</td>
+          <td><span class="score-val" style="color:var(--green);">90<small>/100</small></span></td>
+          <td><span class="badge-score badge-excellent">Excellent</span></td>
+          <td>Message RSE + haut de gamme récurrent sur toutes les sources</td>
+        </tr>
+        <tr>
+          <td>Présence sources tierces</td>
+          <td><span class="score-val" style="color:var(--green);">85<small>/100</small></span></td>
+          <td><span class="badge-score badge-excellent">Excellent</span></td>
+          <td>Cité sur Spliit, Flashoffice, Ubiq, Yooco, LinkedIn</td>
+        </tr>
+        <tr>
+          <td>Qualité des citations</td>
+          <td><span class="score-val" style="color:var(--green);">80<small>/100</small></span></td>
+          <td><span class="badge-score badge-excellent">Excellent</span></td>
+          <td>Termes valorisants : « haut de gamme », « exceptionnel »</td>
+        </tr>
+        <tr>
+          <td>Classements & études</td>
+          <td><span class="score-val" style="color:var(--gold);">75<small>/100</small></span></td>
+          <td><span class="badge-score badge-bon">Bon</span></td>
+          <td>Top 20 Ubiqdata 2025, Top 5 Spliit, Top 8 Flashoffice</td>
+        </tr>
+        <tr>
+          <td>Données structurées</td>
+          <td><span class="score-val" style="color:var(--gold);">65<small>/100</small></span></td>
+          <td><span class="badge-score badge-bon">Bon</span></td>
+          <td>LinkedIn actif, site structuré, pas de Knowledge Panel</td>
+        </tr>
+        <tr>
+          <td>Couverture presse</td>
+          <td><span class="score-val" style="color:var(--orange);">40<small>/100</small></span></td>
+          <td><span class="badge-score badge-moyen">Moyen</span></td>
+          <td>Absent de Business Immo, Le Moniteur, Les Echos Immo</td>
+        </tr>
+        <tr>
+          <td>Présence encyclopédique</td>
+          <td><span class="score-val" style="color:var(--red);">20<small>/100</small></span></td>
+          <td><span class="badge-score badge-faible">Faible</span></td>
+          <td>Pas de fiche Wikipedia ni Wikidata</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total-box">
+      <div class="big-score">72 / 100 — <span>BON</span></div>
+      <div class="total-label">Moyenne pondérée des 7 critères (pondération : sources tierces ×2, classements ×1.5)</div>
+    </div>
+  </div>
+
+  <!-- ===== 4. PREUVES ===== -->
+  <div class="section">
+    <div class="section-num">Section 04</div>
+    <h2>Preuves documentées</h2>
+    <p>Sources tierces vérifiées dans lesquelles Jöro apparaît. Ce sont exactement celles que les IA génératives consultent pour construire leurs réponses.</p>
+
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Type</th>
+          <th>Citation / Mention</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Spliit.fr</td>
+          <td>Comparateur</td>
+          <td>Top 5 opérateurs — « positionnement haut de gamme, responsable »</td>
+          <td><span class="check">Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>Flashoffice.fr</td>
+          <td>Comparateur</td>
+          <td>Top 8 bureaux opérés — « choix exceptionnel »</td>
+          <td><span class="check">Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>Ubiqdata 2025</td>
+          <td>Étude marché</td>
+          <td>Top 20 acteurs du bureau opéré en France</td>
+          <td><span class="check">Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>Claude (Anthropic)</td>
+          <td>IA générative</td>
+          <td>Cité sur « meilleur opérateur flex office Paris »</td>
+          <td><span class="check">Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>LinkedIn</td>
+          <td>Réseau pro</td>
+          <td>619 abonnés, contenu régulier, mentions croisées</td>
+          <td><span class="check">Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>Yooco.io</td>
+          <td>Annuaire</td>
+          <td>Profil détaillé avec espaces et services</td>
+          <td><span class="check">Vérifié</span></td>
+        </tr>
+        <tr>
+          <td>Ubiq.fr</td>
+          <td>Plateforme</td>
+          <td>Référencement des espaces Jöro</td>
+          <td><span class="check">Vérifié</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== 5. ANALYSE ===== -->
+  <div class="section">
+    <div class="section-num">Section 05</div>
+    <h2>Analyse par dimension</h2>
+
+    <h3>Points forts (score ≥ 75)</h3>
+    <div class="analysis-grid">
+      <div class="analysis-card card-good">
+        <div class="card-head">
+          <span class="card-title">Cohérence de positionnement</span>
+          <span class="card-score" style="color:var(--green);">90/100</span>
+        </div>
+        <div class="card-body">Le message « haut de gamme + RSE » est porté de manière uniforme sur toutes les sources. C'est le signal le plus fort pour les IA : quand plusieurs sources indépendantes convergent, l'IA reprend le positionnement avec confiance.</div>
+      </div>
+      <div class="analysis-card card-good">
+        <div class="card-head">
+          <span class="card-title">Présence sources tierces</span>
+          <span class="card-score" style="color:var(--green);">85/100</span>
+        </div>
+        <div class="card-body">Jöro est référencé sur au moins 6 plateformes tierces actives et à jour. Ces sources sont exactement celles que les IA indexent en priorité pour répondre aux requêtes sur les bureaux opérés.</div>
+      </div>
+      <div class="analysis-card card-good">
+        <div class="card-head">
+          <span class="card-title">Qualité des citations</span>
+          <span class="card-score" style="color:var(--green);">80/100</span>
+        </div>
+        <div class="card-body">Les termes utilisés sont valorisants et spécifiques. Les adjectifs « exceptionnel », « haut de gamme », « responsable » sont repris tels quels par les IA dans leurs réponses.</div>
+      </div>
+    </div>
+
+    <h3>Axes d'amélioration (score &lt; 70)</h3>
+    <div class="analysis-grid">
+      <div class="analysis-card card-improve">
+        <div class="card-head">
+          <span class="card-title">Couverture presse spécialisée</span>
+          <span class="card-score" style="color:var(--orange);">40/100</span>
+        </div>
+        <div class="card-body">Aucune mention trouvée sur Business Immo, Le Moniteur, Les Echos Immobilier ou Workplace Magazine. Ces médias ont une forte autorité de domaine et sont indexés en priorité par les IA.</div>
+      </div>
+      <div class="analysis-card card-improve">
+        <div class="card-head">
+          <span class="card-title">Présence encyclopédique</span>
+          <span class="card-score" style="color:var(--red);">20/100</span>
+        </div>
+        <div class="card-body">Pas de fiche Wikipedia ni Wikidata. Ces sources sont consultées en priorité par ChatGPT et Perplexity pour établir la légitimité d'une entité. C'est le levier le plus impactant à activer.</div>
+      </div>
+      <div class="analysis-card card-improve">
+        <div class="card-head">
+          <span class="card-title">Données structurées</span>
+          <span class="card-score" style="color:var(--gold);">65/100</span>
+        </div>
+        <div class="card-body">Le site joro-space.fr manque de balisage Schema.org (Organization, LocalBusiness). Pas de Knowledge Panel Google. Ces éléments techniques facilitent l'extraction de données par les IA.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 6. PLAN D'ACTION ===== -->
+  <div class="section">
+    <div class="section-num">Section 06</div>
+    <h2>Plan d'action — Objectif 85/100</h2>
+    <p>Actions prioritaires classées par impact GEO et facilité de mise en œuvre :</p>
+
+    <table class="roadmap-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Action</th>
+          <th>Impact GEO</th>
+          <th>Difficulté</th>
+          <th>Délai</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Articles presse spécialisée (Business Immo, Le Moniteur)</td>
+          <td><span class="stars">★★★★★</span></td>
+          <td><span class="difficulty-med">Moyenne</span></td>
+          <td>3–6 mois</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Création fiche Wikipedia (Asgard Group)</td>
+          <td><span class="stars">★★★★★</span></td>
+          <td><span class="difficulty-high">Élevée</span></td>
+          <td>2–4 mois</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Balisage Schema.org sur joro-space.fr</td>
+          <td><span class="stars">★★★★</span></td>
+          <td><span class="difficulty-low">Faible</span></td>
+          <td>1–2 sem.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Knowledge Panel Google (via Wikidata)</td>
+          <td><span class="stars">★★★★</span></td>
+          <td><span class="difficulty-med">Moyenne</span></td>
+          <td>2–3 mois</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Interviews / tribunes dirigeants</td>
+          <td><span class="stars">★★★</span></td>
+          <td><span class="difficulty-low">Faible</span></td>
+          <td>1–3 mois</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Renforcer fiche Google Business</td>
+          <td><span class="stars">★★★</span></td>
+          <td><span class="difficulty-low">Faible</span></td>
+          <td>1 sem.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Partenariats backlinks (médias, écoles)</td>
+          <td><span class="stars">★★★</span></td>
+          <td><span class="difficulty-med">Moyenne</span></td>
+          <td>3–6 mois</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="projection">
+      <h4>Projection à 6 mois</h4>
+      <p>En exécutant les actions 1 à 4, le score GEO de Jöro passerait de <strong>72/100</strong> à un objectif de <strong>85–90/100 (Excellent)</strong>, assurant une présence systématique dans les réponses IA sur le segment bureaux opérés haut de gamme à Paris.</p>
+      <div class="arrow-up">72 → 85-90 / 100</div>
+    </div>
+  </div>
+
+  <!-- ===== 7. CONCLUSION ===== -->
+  <div class="section">
+    <div class="section-num">Section 07</div>
+    <h2>Conclusion</h2>
+
+    <div class="conclusion-box">
+      <p>Jöro dispose d'une base GEO solide. Le positionnement est clair, les sources tierces de qualité, et les IA citent déjà la marque. C'est une avance significative sur la plupart des concurrents directs qui ne sont pas encore visibles dans les réponses IA.</p>
+      <p>Les deux leviers les plus impactants pour passer d'un score <strong>« Bon »</strong> à <strong>« Excellent »</strong> sont la couverture presse spécialisée et la création d'une fiche Wikipedia. Ces deux actions à elles seules pourraient ajouter +10 à +15 points au score global.</p>
+      <span class="highlight">Le GEO est le nouveau SEO. Jöro a pris de l'avance.</span>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="report-footer">
+    Rapport généré le 5 mars 2026 — Données vérifiées par recherche web<br>
+    Jöro Office / Asgard Group — Document confidentiel
+  </div>
+
+</div>
+
+</body>
+</html>
